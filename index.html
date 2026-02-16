@@ -3,41 +3,513 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Rubirosa Barbershop — Preview</title>
-  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;margin:0;color:#111}header{background:#0e3a2b;color:#fff;padding:28px}main{padding:18px;max-width:800px;margin:0 auto}h1{margin:0} .btn{background:#ffd166;padding:10px 14px;border-radius:6px;text-decoration:none;color:#000;font-weight:700;display:inline-block}</style>
+  <title>Rubirosa Barbershop | Simpsonville, SC</title>
+  <meta name="description" content="Rubirosa Barbershop in Simpsonville, SC. Book an appointment, see services and pricing, and get directions.">
+  <meta name="theme-color" content="#101014">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#0b0b0f;
+      --bg1:#11111a;
+      --card:#151522;
+      --card2:#101018;
+      --text:#f5f5f7;
+      --muted:#b8b8c7;
+      --faint:rgba(255,255,255,.10);
+      --stroke:rgba(255,255,255,.14);
+      --accent:#d9b867;   /* brass */
+      --accent2:#e85d6c;  /* muted red */
+      --ok:#5ee6a8;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:"Instrument Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(232,93,108,.20), transparent 55%),
+        radial-gradient(900px 600px at 85% 0%, rgba(217,184,103,.16), transparent 58%),
+        radial-gradient(900px 600px at 70% 120%, rgba(94,230,168,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:22px}
+
+    .frame{
+      position:relative;
+      min-height:100%;
+    }
+    .frame:before{
+      content:"";
+      position:fixed;
+      inset:-40px;
+      pointer-events:none;
+      opacity:.10;
+      background:
+        repeating-linear-gradient(135deg,
+          rgba(232,93,108,.9) 0px,
+          rgba(232,93,108,.9) 10px,
+          rgba(245,245,247,.92) 10px,
+          rgba(245,245,247,.92) 20px,
+          rgba(28,28,40,.92) 20px,
+          rgba(28,28,40,.92) 30px
+        );
+      filter: blur(0.4px) saturate(.9);
+      mix-blend-mode:overlay;
+      mask-image: radial-gradient(900px 360px at 80% 10%, black 0%, transparent 60%);
+    }
+
+    header.top{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,11,15,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .top .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 22px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      min-width:0;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      object-fit:cover;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      flex:0 0 auto;
+    }
+    .kicker{
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.72);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:56vw;
+    }
+    .name{
+      font-family:"Bebas Neue", ui-sans-serif, system-ui;
+      letter-spacing:.02em;
+      font-size:26px;
+      line-height:1;
+      margin:2px 0 0;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:56vw;
+    }
+
+    .actions{display:flex;gap:10px;align-items:center;flex:0 0 auto}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      text-decoration:none;
+      font-weight:600;
+      background: rgba(255,255,255,.04);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px);background: rgba(255,255,255,.07);border-color: rgba(255,255,255,.20)}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(217,184,103,.98), rgba(217,184,103,.86));
+      color:#1a1406;
+      border-color: rgba(217,184,103,.55);
+    }
+    .btn.primary:hover{background: linear-gradient(180deg, rgba(217,184,103,1), rgba(217,184,103,.90))}
+    .btn.ghost{background: transparent}
+
+    .hero{
+      padding:34px 0 10px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .panel{
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(21,21,34,.88), rgba(16,16,24,.78));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .panel.pad{padding:22px}
+    .hero h2{
+      font-family:"Bebas Neue", ui-sans-serif, system-ui;
+      font-size:56px;
+      line-height:.95;
+      letter-spacing:.02em;
+      margin:6px 0 8px;
+    }
+    .lead{
+      color:rgba(245,245,247,.86);
+      font-size:17px;
+      line-height:1.45;
+      max-width:60ch;
+      margin:0 0 14px;
+    }
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:8px 10px;
+      color:rgba(245,245,247,.86);
+      font-size:13px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 6px rgba(94,230,168,.12)}
+    .chip b{color:var(--text)}
+    .subactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+    .media{
+      display:flex;
+      min-height: 100%;
+      background:
+        radial-gradient(600px 240px at 25% 10%, rgba(232,93,108,.18), transparent 55%),
+        radial-gradient(700px 300px at 70% 30%, rgba(217,184,103,.14), transparent 60%),
+        linear-gradient(180deg, rgba(9,9,12,.9), rgba(18,18,28,.85));
+    }
+    .media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter: contrast(1.04) saturate(.96);
+      opacity:.96;
+    }
+    .media .caption{
+      position:absolute;
+      left:16px;
+      bottom:14px;
+      right:16px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:12px;
+      color:rgba(255,255,255,.78);
+      text-shadow: 0 2px 18px rgba(0,0,0,.65);
+    }
+    .media .caption span{
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .col-6{grid-column: span 6;}
+    .col-4{grid-column: span 4;}
+    .col-8{grid-column: span 8;}
+    .col-12{grid-column: span 12;}
+
+    h3{
+      font-family:"Bebas Neue", ui-sans-serif, system-ui;
+      letter-spacing:.03em;
+      font-size:28px;
+      margin:0 0 10px;
+    }
+    .muted{color:rgba(245,245,247,.72)}
+
+    .service-list{display:flex;flex-direction:column;gap:10px}
+    .service{
+      display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .service .title{font-weight:650}
+    .service .meta{font-size:13px;color:rgba(245,245,247,.70);margin-top:3px}
+    .service .price{font-weight:700;color:var(--accent);text-align:right;white-space:nowrap}
+    .service .price small{display:block;font-weight:600;color:rgba(245,245,247,.62)}
+
+    .hours{display:grid;grid-template-columns: 1fr;gap:7px;margin:0;padding:0;list-style:none}
+    .hours li{display:flex;justify-content:space-between;gap:10px;color:rgba(245,245,247,.86)}
+    .hours span{color:rgba(245,245,247,.70)}
+    .keyline{height:1px;background: rgba(255,255,255,.10);margin:14px 0}
+
+    .quote{
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .quote p{margin:0;color:rgba(245,245,247,.88);font-size:15px;line-height:1.45}
+    .quote footer{margin-top:10px;color:rgba(245,245,247,.62);font-size:12px}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .shot{
+      grid-column: span 6;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 14px 50px rgba(0,0,0,.45);
+    }
+    .shot img{width:100%;height:280px;object-fit:cover;display:block}
+    .shot .cap{padding:10px 12px;font-size:12px;color:rgba(245,245,247,.66)}
+
+    .fineprint{
+      margin:28px 0 40px;
+      padding-top:16px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color:rgba(245,245,247,.60);
+      font-size:12px;
+      line-height:1.5;
+    }
+
+    .reveal{opacity:0;transform: translateY(10px);animation: up .55s ease forwards}
+    .reveal.d2{animation-delay:.07s}
+    .reveal.d3{animation-delay:.14s}
+    .reveal.d4{animation-delay:.21s}
+    @keyframes up{to{opacity:1;transform:none}}
+
+    @media (max-width: 940px){
+      .hero{grid-template-columns: 1fr; padding-top:18px}
+      .hero h2{font-size:46px}
+      .media{min-height:260px}
+      .col-6,.col-4,.col-8{grid-column: span 12}
+      .shot{grid-column: span 12}
+      .shot img{height:240px}
+      .kicker,.name{max-width:70vw}
+      .actions .btn .label{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal{opacity:1;transform:none;animation:none}
+      .btn{transition:none}
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Rubirosa Barbershop</h1>
-    <p>Local booking landing — preview</p>
-  </header>
-  <main>
-    <section>
-      <h2>Book a Cut</h2>
-      <p>Use the booking link below (Booksy/Yelp) or call <strong>(864) 313-3139</strong>.</p>
-      <a class="btn" href="#booking">Open booking</a>
-    </section>
+  <div class="frame">
+    <header class="top">
+      <div class="row">
+        <div class="brand" aria-label="Rubirosa Barbershop">
+          <img
+            class="logo"
+            src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/197874/logo/ece9b52fe5f34e7f9c72f4da23ef07-rubirosa-barbershop-logo-5b197a0a7f934ac09bc935230d1ba8-booksy.jpeg?size=250x250"
+            alt="Rubirosa Barbershop logo">
+          <div style="min-width:0">
+            <div class="kicker">Dominican barbershop · Simpsonville, SC</div>
+            <div class="name">Rubirosa Barbershop</div>
+          </div>
+        </div>
+        <nav class="actions" aria-label="Primary actions">
+          <a class="btn primary" href="https://booksy.com/en-us/197874_star-rubirosa-barbershop_barber-shop_35050_simpsonville" target="_blank" rel="noopener">
+            Book now
+          </a>
+          <a class="btn ghost" href="tel:+18643133139">
+            Call <span class="label">(864) 313-3139</span>
+          </a>
+        </nav>
+      </div>
+    </header>
 
-    <section>
-      <h2>Services & Prices</h2>
-      <ul>
-        <li>Men's cut — $25</li>
-        <li>Kids — $18</li>
-        <li>Hot towel shave — $30</li>
-      </ul>
-    </section>
+    <main class="container">
+      <section class="hero">
+        <div class="panel pad reveal">
+          <div class="kicker">Appointments recommended</div>
+          <h2>Clean cuts with a straight-razor finish.</h2>
+          <p class="lead">
+            Book in a couple taps, walk in confident. This preview page focuses on the stuff that matters on mobile:
+            booking, pricing, hours, and directions.
+          </p>
+          <div class="subactions" aria-label="Secondary actions">
+            <a class="btn primary" href="https://booksy.com/en-us/197874_star-rubirosa-barbershop_barber-shop_35050_simpsonville" target="_blank" rel="noopener">Book on Booksy</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=680%20Fairview%20Rd%20Unit%20B%2C%20Simpsonville%2C%20SC%2029680" target="_blank" rel="noopener">Get directions</a>
+          </div>
+          <div class="chips">
+            <div class="chip"><span class="dot" aria-hidden="true"></span><b>5.0</b> <span class="muted">(88 Booksy reviews)</span></div>
+            <div class="chip"><b>680 Fairview Rd</b> <span class="muted">Unit B</span></div>
+            <div class="chip"><b>Fast service</b> <span class="muted">popular times fill up</span></div>
+          </div>
+        </div>
 
-    <section>
-      <h2>Meet the Team</h2>
-      <p>Staff bios & photos (placeholder) — small gallery to build trust.</p>
-    </section>
+        <div class="panel media reveal d2" aria-label="Shop photo">
+          <img
+            src="https://cdn8.localdatacdn.com/sc/simpsonville/5793842/original/wS3B9J997R.jpg"
+            alt="Rubirosa Barbershop exterior sign and storefront"
+            loading="eager">
+          <div class="caption" aria-hidden="true">
+            <span>Rubirosa Barber Shop</span>
+            <span>Simpsonville</span>
+          </div>
+        </div>
+      </section>
 
-    <section>
-      <h2>Location</h2>
-      <p>680 Fairview Rd Unit B — map / directions placeholder</p>
-    </section>
+      <section class="grid">
+        <div class="panel pad col-8 reveal d2">
+          <h3>Popular Services</h3>
+          <div class="service-list" aria-label="Services and pricing">
+            <div class="service">
+              <div>
+                <div class="title">Men (haircut only)</div>
+                <div class="meta">30 min</div>
+              </div>
+              <div class="price">$45 <small>Booksy shows $40.50</small></div>
+            </div>
+            <div class="service">
+              <div>
+                <div class="title">Haircut (beard trim + line up)</div>
+                <div class="meta">40 min</div>
+              </div>
+              <div class="price">$50 <small>Booksy shows $45.00</small></div>
+            </div>
+            <div class="service">
+              <div>
+                <div class="title">Shave with hot towels</div>
+                <div class="meta">20 min</div>
+              </div>
+              <div class="price">$23 <small>Booksy shows $20.70</small></div>
+            </div>
+            <div class="service">
+              <div>
+                <div class="title">Kids haircut</div>
+                <div class="meta">30 min</div>
+              </div>
+              <div class="price">$35 <small>Booksy shows $31.50</small></div>
+            </div>
+            <div class="service">
+              <div>
+                <div class="title">Eyebrow shape (razor)</div>
+                <div class="meta">10 min</div>
+              </div>
+              <div class="price">$13 <small>Booksy shows $11.70</small></div>
+            </div>
+            <div class="service">
+              <div>
+                <div class="title">Line up with beard trim</div>
+                <div class="meta">25 min</div>
+              </div>
+              <div class="price">$23 <small>Booksy shows $20.70</small></div>
+            </div>
+          </div>
+          <div class="keyline"></div>
+          <div class="muted" style="font-size:13px">
+            Pricing and durations shown above are pulled from Booksy (discounts may change). For the most accurate pricing and availability, use the booking link.
+          </div>
+        </div>
 
-    <footer style="margin-top:30px;border-top:1px solid #eee;padding-top:12px;font-size:90%">This is a brochure preview — replace Booksy/Yelp link with the owner's preferred booking link and confirm opening hours.</footer>
-  </main>
+        <div class="panel pad col-4 reveal d3">
+          <h3>Hours</h3>
+          <ul class="hours" aria-label="Opening hours">
+            <li><span>Mon</span> <b>11AM – 7PM</b></li>
+            <li><span>Tue</span> <b>10AM – 7PM</b></li>
+            <li><span>Wed</span> <b>10AM – 7PM</b></li>
+            <li><span>Thu</span> <b>10AM – 7PM</b></li>
+            <li><span>Fri</span> <b>10AM – 7PM</b></li>
+            <li><span>Sat</span> <b>10AM – 7PM</b></li>
+            <li><span>Sun</span> <b>11AM – 3PM</b></li>
+          </ul>
+          <div class="keyline"></div>
+          <div class="muted" style="font-size:13px">
+            Hours can change for holidays. Confirm on Booksy before you drive over.
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel pad col-6 reveal d3">
+          <h3>Location</h3>
+          <p class="muted" style="margin:0 0 10px">
+            680 Fairview Rd, Unit B<br>
+            Simpsonville, SC 29680
+          </p>
+          <div class="subactions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=680%20Fairview%20Rd%20Unit%20B%2C%20Simpsonville%2C%20SC%2029680" target="_blank" rel="noopener">Open in Maps</a>
+            <a class="btn" href="tel:+18643133139">Call</a>
+          </div>
+          <div class="keyline"></div>
+          <div class="muted" style="font-size:13px">
+            Tip: if it’s busy, booking ahead is the fastest way to lock a time.
+          </div>
+        </div>
+
+        <div class="panel pad col-6 reveal d4">
+          <h3>What People Say</h3>
+          <div class="quote">
+            <p>“Perfect clean and fast.”</p>
+            <footer>Booksy review</footer>
+          </div>
+          <div style="height:10px"></div>
+          <div class="quote">
+            <p>“Always gives the best cuts!”</p>
+            <footer>Booksy review</footer>
+          </div>
+          <div style="height:10px"></div>
+          <div class="quote">
+            <p>“10 out of 10 would recommend!!”</p>
+            <footer>Booksy review</footer>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel pad reveal d4" style="margin-top:14px">
+        <h3>Gallery (Sample Vibe)</h3>
+        <p class="muted" style="margin:0 0 12px">
+          These are sample stock images to set the tone. Swap in your shop photos for the live site.
+        </p>
+        <div class="gallery" aria-label="Sample imagery gallery">
+          <div class="shot">
+            <img
+              src="https://images.unsplash.com/photo-1759134198561-e2041049419c?auto=format&fit=crop&fm=jpg&q=70&w=2000"
+              alt="Modern barbers working in a sleek shop (sample image)"
+              loading="lazy">
+            <div class="cap">Modern, premium barbershop vibe (sample image)</div>
+          </div>
+          <div class="shot">
+            <img
+              src="https://images.unsplash.com/photo-1758678933037-17ea84f39062?auto=format&fit=crop&fm=jpg&q=70&w=2000"
+              alt="Black and white barbershop interior (sample image)"
+              loading="lazy">
+            <div class="cap">Classic interior energy (sample image)</div>
+          </div>
+        </div>
+      </section>
+
+      <p class="fineprint">
+        Preview note: this page is intentionally simple and booking-forward. The live version can add staff bios,
+        a photo gallery, Google reviews, and a Spanish/English toggle. Sources used for this preview: Booksy listing (services/pricing/reviews) and public business listings (hours/address). Sample gallery images are stock placeholders.
+      </p>
+    </main>
+  </div>
 </body>
 </html>
